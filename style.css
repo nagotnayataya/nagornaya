@@ -74,3 +74,18 @@ html:has(#detail[open]){overflow:hidden}
 @media(max-width:600px){.extra-section{padding:38px 5vw}.osi-layer{grid-template-columns:38px minmax(0,1fr);gap:10px;padding:15px}.layer-num{font-size:28px}.reference-card{padding:16px}.compare-controls,.gloss-search{grid-template-columns:1fr;gap:8px}.passport{grid-template-columns:1fr}.mast nav{gap:2px}.mast nav a{padding:5px 6px;font-size:11px}.extra-heading{font-size:25px}.map-controls select{width:100%}.graph-legend{gap:8px}.encapsulation div{padding:8px}.detail-content .step-info p{font-size:13px}}
 
 .exchange-diagram{border:1px solid #d5b9b7;border-radius:20px;padding:16px;margin:18px 0;background:#f0e2d9}.exchange-diagram h3{margin-top:0!important}.exchange-heads{display:flex;justify-content:space-between;gap:8px}.exchange-heads b{border-radius:999px;background:#650d18;color:#f5eee3;padding:8px 14px;font-size:12px}.exchange-row{text-align:center;padding:10px 0 0}.exchange-row span{font:12px 'Courier New',monospace;color:#650d18}.exchange-arrow{color:#650d18;font-size:22px;position:relative;display:flex;align-items:center;justify-content:flex-end;line-height:1}.exchange-arrow:before{content:'';height:1px;background:#650d18;flex:1}.exchange-arrow.reverse{flex-direction:row-reverse}.detail-content .passport-item:last-child:nth-child(odd){grid-column:1/-1}
+
+/* Let grid tracks shrink to the viewport instead of their intrinsic content width. */
+.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.hero-copy,.hero-art,.section-head>*{min-width:0}
+.folders{grid-template-columns:repeat(6,minmax(0,1fr))}
+.folder-face{width:100%;min-width:0;aspect-ratio:1.35;height:auto;min-height:100px}
+.hero h1{max-width:100%}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.entry,.scenario{min-width:0}
+.entry .meta{flex-wrap:wrap;gap:4px 10px}
+.mast nav{min-width:0}
+img,video{max-width:100%;height:auto}
+@media(max-width:850px){.folders{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}.folder-face{min-height:88px}.folder-face small{font-size:clamp(8px,2.4vw,10px)}.hero-copy{padding-inline:clamp(16px,5vw,25px)}}
+
