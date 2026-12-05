@@ -1,0 +1,40 @@
+id	name	group	description	OSI	transport	ports	standard	links
+1	HTTP	web	Обмен веб-ресурсами между клиентом и сервером.	7	TCP (HTTP/1.1, HTTP/2); QUIC (HTTP/3)	80 TCP	RFC 9110, RFC 9112, RFC 9113, RFC 9114	DNS, TCP, HTTPS, TLS/SSL, Captive Portal, HTTP Proxy, Reverse Proxy, WebSocket
+2	HTTPS	web	HTTP с защитой канала посредством TLS.	7	TLS поверх TCP; HTTP/3 поверх QUIC	443 TCP/UDP	RFC 9110, RFC 8446, RFC 9114	HTTP, TLS/SSL, TCP, DNS, QUIC, DNS over HTTPS, HTTP Proxy, WebSocket, Reverse Proxy
+3	WebSocket	web	Длительное соединение для сообщений в обе стороны.	7	TCP; HTTP/1.1 Upgrade в данном сценарии	80 TCP (ws), 443 TCP (wss)	RFC 6455, RFC 8441	HTTP, TCP, HTTPS
+4	WebRTC	media	Связь браузеров для аудио и видео в реальном времени.	7	ICE, STUN/TURN, DTLS-SRTP; обычно UDP	3478 UDP/TCP (STUN/TURN), 5349 TLS; медиа динамически	RFC 8445, RFC 8489, RFC 8656, RFC 8827	UDP, TLS/SSL, SIP
+5	SIP	media	Управление установлением и завершением сеансов связи.	7	UDP/TCP/TLS; медиа обычно RTP отдельно	5060 UDP/TCP, 5061 TCP TLS	RFC 3261, RFC 3550	UDP, TCP, WebRTC, RTSP
+6	RTSP	media	Управление воспроизведением медиапотока.	7	Обычно TCP для управления; RTP для медиа	554 TCP (RTSP), RTP динамически	RFC 7826, RFC 3550	TCP, UDP, SIP, RTMP, IGMP
+7	RTMP	media	Передача прямого эфира на сервер.	7	TCP (RTMPS использует TLS)	1935 TCP; RTMPS часто 443 TCP	Adobe RTMP specification	TCP, RTSP
+8	QUIC	core	Защищённый мультиплексированный транспорт поверх UDP.	4	UDP; TLS 1.3 встроен	443 UDP для HTTP/3; не фиксирован для QUIC	RFC 9000, RFC 9001, RFC 9002, RFC 9114	UDP, HTTPS, TLS/SSL, TCP
+9	TCP	core	Надёжный упорядоченный поток байтов.	4	IP, номер протокола 6	Не фиксирован; 16-битные порты приложений	RFC 9293	IP, UDP, HTTP, SSH, WebSocket, BGP, SMTP, POP3, IMAP, FTP, SMB, HTTP Proxy, SOCKS5, Modbus, HTTPS, DNS, QUIC, SIP, RTSP, RTMP, TLS/SSL
+10	UDP	core	Доставка отдельных датаграмм без встроенной гарантии доставки и порядка.	4	IP, номер протокола 17	Не фиксирован; 16-битные порты приложений	RFC 768	IP, TCP, QUIC, WebRTC, DHCP, NTP, WireGuard, DNS, SIP, RTSP, ICMP, IGMP, SOCKS5, IPsec
+11	IP	core	Адресация и доставка пакетов между сетями.	3	Канальный уровень; здесь IPv4	Нет TCP/UDP-порта	RFC 791, RFC 1122	Ethernet, IPv6, BGP, TCP, UDP, ICMP, WireGuard, IPsec, DHCP, IGMP, DNS, NTP, PPPoE, SMB, SSH, Modbus
+12	BGP	core	Обмен маршрутами между автономными системами.	7	TCP; управляет маршрутизацией L3	179 TCP	RFC 4271, RFC 4760	IP, TCP, IPv6
+13	IPv6	core	Адресация нового поколения и обнаружение соседей.	3	Канальный уровень; ICMPv6 для NDP	Нет TCP/UDP-порта	RFC 8200, RFC 4861, RFC 4862	IP, ICMP, Ethernet, DNS, BGP
+14	DNS	services	Преобразование имён в DNS-записи, например IP-адреса.	7	UDP или TCP	53 UDP/TCP	RFC 1034, RFC 1035, RFC 7766	IP, UDP, TCP, DNS over HTTPS, DNSSEC, SMTP, HTTP, HTTPS, IPv6, Captive Portal
+15	DNS over HTTPS	security	Передача DNS-запросов внутри HTTPS.	7	HTTPS, HTTP/2 или HTTP/3	443 TCP/UDP	RFC 8484	DNS, HTTPS, TLS/SSL, DNSSEC
+16	DNSSEC	security	Проверка подлинности и целостности DNS-данных через подписи.	7	DNS поверх UDP/TCP или защищённого транспорта	53 UDP/TCP для обычного DNS	RFC 4033, RFC 4034, RFC 4035	DNS, DNS over HTTPS
+17	DHCP	services	Автоматическая выдача сетевых настроек.	7	UDP; DHCPv4	67 UDP сервер, 68 UDP клиент	RFC 2131, RFC 2132	IP, UDP, Ethernet, Wi-Fi, Captive Portal
+18	ICMP	core	Диагностические и служебные сообщения IP.	3	IP; ICMPv4 1, ICMPv6 58	Нет TCP/UDP-порта	RFC 792, RFC 4443	IP, IPv6, UDP
+19	IGMP	core	Управление членством в группах IPv4 multicast.	3	IPv4, номер протокола 2	Нет TCP/UDP-порта	RFC 9776, RFC 2236	IP, UDP, RTSP
+20	NTP	services	Синхронизация часов по сети.	7	UDP	123 UDP	RFC 5905, RFC 8915	UDP, IP
+21	Ethernet	access	Передача кадров по локальной проводной сети.	2	Физическая среда IEEE 802.3	Нет TCP/UDP-порта	IEEE 802.3; RFC 826 (ARP)	IP, IPv6, DHCP, PPPoE, SMB
+22	PPPoE	access	Создание PPP-сеанса через Ethernet.	2	Ethernet, PPP	Нет TCP/UDP-порта	RFC 2516, RFC 1661, RFC 1332	Ethernet, IP
+23	Wi-Fi	access	Подключение к беспроводной сети с защитой WPA2.	2	Радиоканал IEEE 802.11; здесь WPA2-Personal	Нет TCP/UDP-порта	IEEE 802.11; WPA2 (Wi-Fi Alliance)	WPA3, RADIUS, DHCP, Captive Portal
+24	WPA3	security	Защита беспроводной сети с SAE в персональном режиме.	2	IEEE 802.11; SAE в WPA3-Personal	Нет TCP/UDP-порта	IEEE 802.11; WPA3 (Wi-Fi Alliance)	Wi-Fi, RADIUS
+25	RADIUS	security	Централизованная аутентификация и авторизация доступа.	7	UDP RADIUS; EAP через точку доступа	1812 UDP auth, 1813 UDP accounting	RFC 2865, RFC 2866, RFC 3579, RFC 9190	Wi-Fi, TLS/SSL, WPA3
+26	Captive Portal	access	Ограничение выхода в интернет до выполнения условий входа.	7	DHCP/DNS/HTTP(S), сетевые правила	Нет собственного порта; HTTP(S) 80/443	RFC 8952, RFC 8908, RFC 8910	Wi-Fi, DHCP, HTTP, DNS
+27	SMTP	services	Отправка и передача электронной почты между серверами.	7	TCP; TLS при поддержке/политике	25 relay, 587 submission, 465 implicit TLS (TCP)	RFC 5321, RFC 6409, RFC 8314	DNS, TLS/SSL, POP3, IMAP, TCP
+28	POP3	services	Получение писем с почтового сервера.	7	TCP; TLS	110 TCP, 995 TCP TLS	RFC 1939, RFC 8314	SMTP, IMAP, TLS/SSL, TCP
+29	IMAP	services	Работа с почтовым ящиком на сервере и синхронизация состояния.	7	TCP; TLS	143 TCP, 993 TCP TLS	RFC 9051, RFC 8314	SMTP, POP3, TLS/SSL, TCP
+30	FTP	services	Передача файлов с раздельными управляющим и информационным каналами.	7	TCP; отдельные управляющий и data-каналы	21 TCP control; 20 active data; passive динамически	RFC 959, RFC 2428, RFC 4217	TCP, SSH, TLS/SSL
+31	SMB	services	Совместный доступ к файлам и ресурсам.	7	TCP (современный SMB)	445 TCP	Microsoft MS-SMB2	TCP, Ethernet, IP
+32	SSH	security	Защищённый удалённый доступ и выполнение команд.	7	TCP	22 TCP	RFC 4251, RFC 4252, RFC 4253, RFC 4254	TCP, IP, FTP, TLS/SSL
+33	TLS/SSL	security	Защита данных приложения, проверка сервера и согласование ключей.	5,6	Обычно TCP; DTLS для датаграмм; TLS 1.3 в QUIC отдельно	Собственного порта нет; 443 TCP для HTTPS	RFC 8446, RFC 9325	HTTPS, TCP, QUIC, SMTP, SSH, HTTP, RADIUS, WebRTC, POP3, IMAP, FTP, DNS over HTTPS, Reverse Proxy
+34	HTTP Proxy	web	Посредник между клиентом и веб-сервером.	7	HTTP поверх TCP или TLS	Часто 8080/3128 TCP; конфигурируется	RFC 9110, RFC 9112	HTTP, HTTPS, TCP, SOCKS5, Reverse Proxy
+35	SOCKS5	web	Проксирование соединений на уровне транспорта.	5	TCP для управления; TCP или UDP relay	1080 TCP; UDP relay согласуется	RFC 1928, RFC 1929	TCP, UDP, HTTP Proxy
+36	Reverse Proxy	web	Посредник перед серверными приложениями.	7	HTTP(S), TCP; возможны и другие режимы	Обычно 80/443 TCP; зависит от настройки	9110 (HTTP semantics)	HTTP, HTTPS, TLS/SSL, HTTP Proxy
+37	WireGuard	security	Защищённый IP-туннель поверх UDP.	3	UDP; IP-туннель	51820 UDP типично, настраивается	WireGuard protocol specification	UDP, IP, IPsec
+38	IPsec	security	Защита IP-трафика, в примере посредством IKEv2 и ESP.	3	IP, ESP (50); IKEv2 по UDP	500 UDP IKE, 4500 UDP NAT-T; ESP без порта	RFC 4301, RFC 4303, RFC 7296, RFC 3948	IP, UDP, WireGuard
+39	Modbus	services	Обмен командами и регистрами с промышленным оборудованием.	7	TCP в варианте Modbus TCP	502 TCP; Modbus Security 802 TCP	Modbus Application Protocol V1.1b3; Modbus TCP guide	TCP, IP
